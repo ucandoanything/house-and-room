@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cozy Home Words — Kids' Rooms &amp; Furniture Studio</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Nunito & Quicksand for warm, friendly readability for ages 6-8 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito"', 'sans-serif'],
+            serif: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#F1E9DA',
+              300: '#E5D7C1',
+            },
+            butter: {
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#FCD34D',
+              400: '#F59E0B',
+              500: '#D97706',
+            },
+            earth: {
+              400: '#9C7E65',
+              500: '#785C46',
+              600: '#5E4433',
+              700: '#4A3728',
+              800: '#36271C',
+            }
+          },
+          boxShadow: {
+            'warm': '0 8px 24px -4px rgba(74, 55, 40, 0.08), 0 2px 6px -1px rgba(74, 55, 40, 0.04)',
+            'warm-lg': '0 14px 32px -6px rgba(74, 55, 40, 0.12), 0 4px 10px -2px rgba(74, 55, 40, 0.05)',
+            'tactile': '0 4px 0 0 #C5B39B',
+            'tactile-amber': '0 4px 0 0 #B45309',
+            'tactile-earth': '0 4px 0 0 #36271C',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom transitions and tactile button press physics */
+    body {
+      background-color: #FDFBF7;
+      color: #4A3728;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tactile-btn {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.2s ease;
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(74, 55, 40, 0.25);
+    }
+
+    @keyframes gentlePop {
+      0% { transform: scale(0.95); opacity: 0; }
+      70% { transform: scale(1.02); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes softShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .animate-pop {
+      animation: gentlePop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: softShake 0.4s ease-in-out;
+    }
+
+    /* Subtle dot pattern background */
+    .bg-warm-dots {
+      background-image: radial-gradient(#E5D7C1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-cream-50 bg-warm-dots flex flex-col justify-between selection:bg-butter-200 selection:text-earth-800">
+
+  <!-- Top Navigation & Header -->
+  <header class="w-full bg-cream-100/90 backdrop-blur-md border-b border-cream-300 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-butter-200 border border-butter-400/50 flex items-center justify-center shadow-sm text-earth-700 text-xl">
+          🏡
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-lg sm:text-xl text-earth-800 leading-tight">Cozy Home Words</h1>
+          <p class="text-xs text-earth-500 font-semibold">Rooms &amp; Furniture Explorer (Ages 6–8)</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <nav aria-label="Activity Modes" class="flex items-center bg-cream-200/80 p-1 rounded-2xl border border-cream-300 w-full sm:w-auto justify-between sm:justify-start">
+        <button id="tab-listen" onclick="switchMode('listen')" class="mode-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 bg-earth-700 text-cream-50 shadow-sm">
+          1. Listen &amp; Match
+        </button>
+        <button id="tab-sort" onclick="switchMode('sort')" class="mode-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-earth-600 hover:text-earth-800 hover:bg-cream-100/60">
+          2. Room Sort
+        </button>
+        <button id="tab-sentence" onclick="switchMode('sentence')" class="mode-tab flex-1 sm:flex-initial px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 text-earth-600 hover:text-earth-800 hover:bg-cream-100/60">
+          3. Sentence Builder
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-grow w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
+
+    <!-- Status & Progress Strip -->
+    <div class="bg-cream-100 border border-cream-300 rounded-2xl p-3.5 sm:px-5 mb-6 shadow-warm flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-grow min-w-[180px]">
+        <span id="round-label" class="text-xs font-extrabold uppercase tracking-wider text-earth-600 whitespace-nowrap">Question 1 of 8</span>
+        <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden border border-cream-300/70">
+          <div id="progress-bar" class="h-full bg-butter-500 rounded-full transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4 text-sm">
+        <!-- Sound Effects Toggle -->
+        <button id="mute-btn" onclick="toggleAudio()" title="Toggle Sound Effects" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-200/70 hover:bg-cream-200 text-earth-700 text-xs font-bold border border-cream-300 transition">
+          <svg id="icon-sound-on" class="w-4 h-4 text-butter-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 text-earth-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <span id="sound-label">Sound On</span>
+        </button>
+
+        <!-- Stars Badge -->
+        <div class="flex items-center gap-1.5 bg-butter-100 border border-butter-300 px-3 py-1 rounded-full">
+          <span class="text-butter-500 text-sm">⭐</span>
+          <span class="text-xs font-bold text-earth-700">Stars: <strong id="stars-count" class="text-earth-800">0</strong></span>
+        </div>
+
+        <!-- Streak Badge -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-cream-200/70 border border-cream-300 px-3 py-1 rounded-full">
+          <span class="text-butter-500 text-sm">🔥</span>
+          <span class="text-xs font-bold text-earth-700">Streak: <strong id="streak-count" class="text-earth-800">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         GAME 1: LISTEN & MATCH (Listening Comprehension & Vocabulary)
+    ====================================================================== -->
+    <section id="view-listen" class="game-view animate-pop flex-grow flex flex-col">
+      <div class="bg-cream-100 border border-cream-300 rounded-3xl p-6 sm:p-8 shadow-warm-lg flex-grow flex flex-col justify-between">
+        
+        <!-- Prompt Header -->
+        <div class="text-center max-w-lg mx-auto mb-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-butter-100 border border-butter-300 text-earth-700 text-xs font-bold mb-3">
+            🎧 Listen &amp; Match
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-earth-800 mb-4">
+            Listen to the clue and pick the right picture!
+          </h2>
+
+          <!-- Audio Playback Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="playListenPrompt(false)" class="tactile-btn flex items-center gap-2 bg-butter-300 hover:bg-butter-400/90 text-earth-800 font-extrabold px-5 py-3.5 rounded-2xl border border-butter-500/40 shadow-tactile-amber text-sm sm:text-base">
+              <span>🔊 Listen Again</span>
+            </button>
+
+            <button onclick="playListenPrompt(true)" title="Speak Slower" class="tactile-btn flex items-center gap-1.5 bg-cream-200 hover:bg-cream-300/70 text-earth-700 font-bold px-4 py-3.5 rounded-2xl border border-cream-300 shadow-tactile text-xs sm:text-sm">
+              <span>🐢 Slower</span>
+            </button>
+
+            <button id="toggle-hint-btn" onclick="toggleListenHint()" class="tactile-btn flex items-center gap-1.5 bg-cream-50 hover:bg-cream-200/50 text-earth-700 font-bold px-4 py-3.5 rounded-2xl border border-cream-300 text-xs sm:text-sm">
+              <span id="hint-btn-label">👀 Show Clue</span>
+            </button>
+          </div>
+
+          <!-- Optional Written Clue Box -->
+          <div id="listen-hint-box" class="hidden mt-4 p-4 rounded-2xl bg-cream-50 border-2 border-butter-300 text-earth-800 font-semibold text-base sm:text-lg shadow-sm">
+            “<span id="listen-clue-text"></span>”
+          </div>
+        </div>
+
+        <!-- 4 Option Cards Grid -->
+        <div id="listen-options-grid" class="grid grid-cols-2 gap-3.5 sm:gap-5 my-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Feedback & Next Button Banner -->
+        <div id="listen-feedback" class="mt-6 min-h-[60px] flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <p class="text-sm text-earth-500 font-medium">Tap <strong>🔊 Listen Again</strong> to hear the clue!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GAME 2: ROOM SORT (Category Sorting into 4 Rooms)
+    ====================================================================== -->
+    <section id="view-sort" class="game-view hidden animate-pop flex-grow flex flex-col">
+      <div class="bg-cream-100 border border-cream-300 rounded-3xl p-6 sm:p-8 shadow-warm-lg flex-grow flex flex-col justify-between">
+        
+        <div class="text-center max-w-lg mx-auto mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-butter-100 border border-butter-300 text-earth-700 text-xs font-bold mb-2">
+            🏠 Room Sort
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-earth-800">
+            Which room does this belong in?
+          </h2>
+          <p class="text-xs sm:text-sm text-earth-500 font-medium mt-1">Tap the right room button below!</p>
+        </div>
+
+        <!-- Active Item Card to Sort -->
+        <div class="flex flex-col items-center justify-center my-3">
+          <div id="sort-active-card" class="w-full max-w-xs bg-cream-50 border-2 border-butter-400/80 rounded-3xl p-6 text-center shadow-warm transition-all duration-300">
+            <div id="sort-item-icon" class="text-5xl sm:text-6xl mb-2.5 select-none">🛋️</div>
+            <h3 id="sort-item-word" class="text-xl sm:text-2xl font-extrabold text-earth-800 tracking-tight">Sofa (couch)</h3>
+            <p id="sort-item-sub" class="text-xs text-earth-500 font-semibold mt-1 hidden"></p>
+            <button onclick="speakCurrentSortWord()" class="tactile-btn mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-earth-700 hover:text-earth-800 bg-butter-200/80 hover:bg-butter-200 px-3.5 py-1.5 rounded-full border border-butter-400/50 transition">
+              <span>🔊 Say Word</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Room Destination Buttons -->
+        <div id="sort-baskets-grid" class="grid grid-cols-2 gap-3.5 mt-4">
+          <!-- Populated dynamically with Living Room, Bedroom, Kitchen, Bathroom -->
+        </div>
+
+        <!-- Feedback Area -->
+        <div id="sort-feedback" class="mt-6 min-h-[56px] flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <p class="text-sm text-earth-500 font-medium">Choose a room to sort this item!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GAME 3: SENTENCE BUILDER (Word Order & Simple Sentences)
+    ====================================================================== -->
+    <section id="view-sentence" class="game-view hidden animate-pop flex-grow flex flex-col">
+      <div class="bg-cream-100 border border-cream-300 rounded-3xl p-6 sm:p-8 shadow-warm-lg flex-grow flex flex-col justify-between">
+        
+        <div class="text-center max-w-lg mx-auto mb-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-butter-100 border border-butter-300 text-earth-700 text-xs font-bold mb-2">
+            ✏️ Sentence Builder
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-earth-800">
+            Put the words in order to make a sentence!
+          </h2>
+          <p id="sentence-context-hint" class="text-xs sm:text-sm text-earth-600 font-semibold mt-1.5">
+            🏠 Room: Bedroom
+          </p>
+        </div>
+
+        <!-- Constructed Sentence Drop Zone -->
+        <div class="my-2">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-earth-600">Your Sentence</span>
+            <button onclick="clearSentenceSlots()" class="text-xs font-bold text-earth-600 hover:text-earth-800 bg-cream-200/80 px-2.5 py-1 rounded-lg border border-cream-300">
+              Clear
+            </button>
+          </div>
+          <div id="sentence-answer-box" class="min-h-[84px] p-4 rounded-2xl bg-cream-50 border-2 border-dashed border-earth-400/60 flex flex-wrap items-center gap-2.5 transition-colors">
+            <span id="sentence-placeholder" class="text-sm text-earth-400 font-semibold select-none">Tap the word tiles below to build your sentence...</span>
+          </div>
+        </div>
+
+        <!-- Optional Text Hint Box for Sentence Builder -->
+        <div id="sentence-hint-box" class="hidden my-2 p-3 rounded-2xl bg-butter-100/80 border border-butter-300 text-center text-sm font-bold text-earth-800">
+          💡 Hint: <span id="sentence-hint-text"></span>
+        </div>
+
+        <!-- Word Bank (Shuffled Tiles) -->
+        <div class="my-3">
+          <span class="block text-xs font-extrabold uppercase tracking-wider text-earth-600 mb-2 px-1">Word Tiles</span>
+          <div id="sentence-word-bank" class="flex flex-wrap items-center justify-center gap-2.5 min-h-[68px] p-3.5 rounded-2xl bg-cream-200/50 border border-cream-300">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-4">
+          <button onclick="speakTargetSentence(false)" class="tactile-btn flex items-center gap-1.5 bg-cream-200 hover:bg-cream-300/80 text-earth-800 font-bold px-4 py-3 rounded-2xl border border-cream-300 shadow-tactile text-xs sm:text-sm">
+            <span>🔊 Hear Sentence</span>
+          </button>
+
+          <button onclick="speakTargetSentence(true)" class="tactile-btn flex items-center gap-1.5 bg-cream-200 hover:bg-cream-300/80 text-earth-700 font-bold px-3.5 py-3 rounded-2xl border border-cream-300 shadow-tactile text-xs sm:text-sm">
+            <span>🐢 Slower</span>
+          </button>
+
+          <button id="toggle-sentence-hint-btn" onclick="toggleSentenceHint()" class="tactile-btn flex items-center gap-1.5 bg-cream-50 hover:bg-cream-200/60 text-earth-700 font-bold px-3.5 py-3 rounded-2xl border border-cream-300 text-xs sm:text-sm">
+            <span>💡 Hint</span>
+          </button>
+
+          <button id="check-sentence-btn" onclick="checkSentenceAnswer()" class="tactile-btn flex items-center gap-2 bg-earth-700 hover:bg-earth-800 text-cream-50 font-extrabold px-6 py-3 rounded-2xl shadow-tactile-earth text-sm sm:text-base">
+            <span>Check Answer ✓</span>
+          </button>
+        </div>
+
+        <!-- Feedback Area -->
+        <div id="sentence-feedback" class="mt-5 min-h-[54px] flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <p class="text-xs sm:text-sm text-earth-500 font-medium">Tap a word in your sentence to put it back.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ROUND COMPLETION SUMMARY MODAL / VIEW
+    ====================================================================== -->
+    <section id="view-complete" class="game-view hidden animate-pop flex-grow flex flex-col justify-center">
+      <div class="bg-cream-100 border border-cream-300 rounded-3xl p-8 sm:p-10 shadow-warm-lg text-center max-w-lg mx-auto">
+        <div class="w-20 h-20 rounded-3xl bg-butter-200 border-2 border-butter-400 flex items-center justify-center mx-auto mb-5 text-4xl shadow-sm">
+          🌟
+        </div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-butter-100 border border-butter-300 text-earth-700 text-xs font-bold mb-2">
+          Awesome Work!
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-earth-800 mb-3">
+          You Finished All 8 Questions!
+        </h2>
+        <p id="complete-summary-text" class="text-sm sm:text-base text-earth-600 font-medium mb-6 leading-relaxed">
+          You are becoming a superstar at household rooms and furniture words! Play again with new words or try another game.
+        </p>
+
+        <div class="bg-cream-50 border border-cream-300 rounded-2xl p-4 mb-7 flex justify-around">
+          <div>
+            <span class="block text-xs uppercase tracking-wider text-earth-500 font-bold">Total Stars</span>
+            <span id="complete-stars" class="text-2xl font-extrabold text-butter-500">8 ⭐</span>
+          </div>
+          <div class="border-l border-cream-300"></div>
+          <div>
+            <span class="block text-xs uppercase tracking-wider text-earth-500 font-bold">Best Streak</span>
+            <span id="complete-streak" class="text-2xl font-extrabold text-earth-800">8 🔥</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="restartCurrentMode()" class="tactile-btn w-full sm:w-auto bg-butter-300 hover:bg-butter-400/90 text-earth-800 font-extrabold px-6 py-3.5 rounded-2xl border border-butter-500/40 shadow-tactile-amber text-sm">
+            🔄 Play New Set
+          </button>
+          <button onclick="switchToNextMode()" class="tactile-btn w-full sm:w-auto bg-earth-700 hover:bg-earth-800 text-cream-50 font-extrabold px-6 py-3.5 rounded-2xl shadow-tactile-earth text-sm">
+            Next Game →
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="w-full py-4 px-6 text-center text-xs text-earth-500 font-medium">
+    <p>Cozy Home Words • Warm English Vocabulary Studio for Young Learners</p>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC, VOCABULARY BANK & WEB AUDIO / SPEECH SYNTHESIS
+  ====================================================================== -->
+  <script>
+    // --- 1. COMPLETE HOUSEHOLD VOCABULARY BANK (Exact 4 Rooms & 27 Items) ---
+    // Note: Kitchen Sink and Bathroom Sink are cleanly distinguished with contextual clues,
+    // icons, and optional room tags when needed so kids never get tricked by duplicate labels!
+    const VOCABULARY_BANK = [
+      // === LIVING ROOM (7 items) ===
+      {
+        id: "lr-sofa",
+        word: "Sofa (couch)",
+        spokenWord: "Sofa, or couch",
+        room: "Living Room",
+        icon: "🛋️",
+        clue: "A big, soft seat in the living room where the whole family can sit together."
+      },
+      {
+        id: "lr-armchair",
+        word: "Armchair",
+        spokenWord: "Armchair",
+        room: "Living Room",
+        icon: "🪑",
+        clue: "A comfy chair for one person with soft sides to rest your arms."
+      },
+      {
+        id: "lr-coffeetable",
+        word: "Coffee table",
+        spokenWord: "Coffee table",
+        room: "Living Room",
+        icon: "🪵",
+        clue: "A low table in front of the sofa where we put cups, snacks, or books."
+      },
+      {
+        id: "lr-rug",
+        word: "Rug",
+        spokenWord: "Rug",
+        room: "Living Room",
+        icon: "🧶",
+        clue: "A soft, flat mat that covers part of the floor to keep our feet warm."
+      },
+      {
+        id: "lr-curtains",
+        word: "Curtains",
+        spokenWord: "Curtains",
+        room: "Living Room",
+        icon: "🪟",
+        clue: "Long pieces of cloth hanging by the window that we close to block the sun."
+      },
+      {
+        id: "lr-television",
+        word: "Television",
+        spokenWord: "Television",
+        room: "Living Room",
+        icon: "📺",
+        clue: "A screen in the living room where we watch cartoons and movies."
+      },
+      {
+        id: "lr-bookcase",
+        word: "Bookcase",
+        spokenWord: "Bookcase",
+        room: "Living Room",
+        icon: "📚",
+        clue: "A tall piece of furniture with shelves to hold all our storybooks."
+      },
+
+      // === BEDROOM (8 items) ===
+      {
+        id: "br-bed",
+        word: "Bed",
+        spokenWord: "Bed",
+        room: "Bedroom",
+        icon: "🛏️",
+        clue: "The cozy piece of furniture in your bedroom where you sleep at night."
+      },
+      {
+        id: "br-mattress",
+        word: "Mattress",
+        spokenWord: "Mattress",
+        room: "Bedroom",
+        icon: "🛌",
+        clue: "The thick, bouncy pad on top of a bed that makes sleeping soft and comfy."
+      },
+      {
+        id: "br-pillow",
+        word: "Pillow",
+        spokenWord: "Pillow",
+        room: "Bedroom",
+        icon: "☁️",
+        clue: "A small, fluffy cushion where you rest your head when you go to sleep."
+      },
+      {
+        id: "br-blanket",
+        word: "Blanket",
+        spokenWord: "Blanket",
+        room: "Bedroom",
+        icon: "🧣",
+        clue: "A warm, soft cover you pull over yourself in bed so you do not feel cold."
+      },
+      {
+        id: "br-wardrobe",
+        word: "Wardrobe (closet)",
+        spokenWord: "Wardrobe, or closet",
+        room: "Bedroom",
+        icon: "🚪",
+        clue: "A tall cupboard in the bedroom where we hang up shirts, coats, and dresses."
+      },
+      {
+        id: "br-drawers",
+        word: "Chest of drawers",
+        spokenWord: "Chest of drawers",
+        room: "Bedroom",
+        icon: "🗄️",
+        clue: "A wooden cabinet with sliding boxes where we fold and keep socks and T-shirts."
+      },
+      {
+        id: "br-bedsidetable",
+        word: "Bedside table",
+        spokenWord: "Bedside table",
+        room: "Bedroom",
+        icon: "🕰️",
+        clue: "A small table right next to your bed for an alarm clock, water cup, or storybook."
+      },
+      {
+        id: "br-lamp",
+        word: "Lamp",
+        spokenWord: "Lamp",
+        room: "Bedroom",
+        icon: "🛋️",
+        clue: "A small light on a table next to the bed that helps you read before sleep."
+      },
+
+      // === KITCHEN (7 items) ===
+      {
+        id: "kt-fridge",
+        word: "Fridge (refrigerator)",
+        spokenWord: "Fridge, or refrigerator",
+        room: "Kitchen",
+        icon: "🧊",
+        clue: "A tall cold box in the kitchen that keeps milk, juice, and fruit fresh."
+      },
+      {
+        id: "kt-stove",
+        word: "Stove (cooker)",
+        spokenWord: "Stove, or cooker",
+        room: "Kitchen",
+        icon: "🍳",
+        clue: "We put pots and pans on top of this hot kitchen appliance to cook soup and eggs."
+      },
+      {
+        id: "kt-oven",
+        word: "Oven",
+        spokenWord: "Oven",
+        room: "Kitchen",
+        icon: "🥧",
+        clue: "A hot box with a door in the kitchen where we bake cookies, cakes, and bread."
+      },
+      {
+        id: "kt-microwave",
+        word: "Microwave",
+        spokenWord: "Microwave",
+        room: "Kitchen",
+        icon: "⏲️",
+        clue: "A small kitchen box that warms up a bowl of food or milk very fast."
+      },
+      {
+        id: "kt-sink",
+        word: "Sink",
+        spokenWord: "Kitchen sink",
+        room: "Kitchen",
+        icon: "🍽️",
+        sortHint: "Used for washing dishes & fruit",
+        clue: "A deep bowl with a water tap in the kitchen where we wash apples and dirty dishes."
+      },
+      {
+        id: "kt-cupboards",
+        word: "Cupboards (cabinets)",
+        spokenWord: "Cupboards, or cabinets",
+        room: "Kitchen",
+        icon: "🗄️",
+        clue: "Kitchen boxes with doors on the wall where we store plates, bowls, and snacks."
+      },
+      {
+        id: "kt-dishwasher",
+        word: "Dishwasher",
+        spokenWord: "Dishwasher",
+        room: "Kitchen",
+        icon: "🫧",
+        clue: "A clever kitchen machine that sprays hot water to clean dirty plates and spoons."
+      },
+
+      // === BATHROOM (5 items) ===
+      {
+        id: "ba-toilet",
+        word: "Toilet",
+        spokenWord: "Toilet",
+        room: "Bathroom",
+        icon: "🚽",
+        clue: "A white seat in the bathroom that flushes away waste with clean water."
+      },
+      {
+        id: "ba-sink",
+        word: "Sink",
+        spokenWord: "Bathroom sink",
+        room: "Bathroom",
+        icon: "🧼",
+        sortHint: "Used for washing hands & brushing teeth",
+        clue: "A basin with a water tap in the bathroom where we wash our hands and brush our teeth."
+      },
+      {
+        id: "ba-shower",
+        word: "Shower",
+        spokenWord: "Shower",
+        room: "Bathroom",
+        icon: "🚿",
+        clue: "You stand under warm water falling like rain from above to wash your hair and body."
+      },
+      {
+        id: "ba-bathtub",
+        word: "Bathtub",
+        spokenWord: "Bathtub",
+        room: "Bathroom",
+        icon: "🛁",
+        clue: "A big, long tub in the bathroom that we fill with warm water and bubbles for a bath."
+      },
+      {
+        id: "ba-mirror",
+        word: "Mirror",
+        spokenWord: "Mirror",
+        room: "Bathroom",
+        icon: "🪞",
+        clue: "Shiny glass on the bathroom wall where you look to see your face and smile."
+      }
+    ];
+
+    const ROOMS_META = [
+      { name: "Living Room", icon: "🛋️", desc: "Relax & read" },
+      { name: "Bedroom", icon: "🛏️", desc: "Sleep & rest" },
+      { name: "Kitchen", icon: "🍳", desc: "Cook & eat" },
+      { name: "Bathroom", icon: "🛁", desc: "Wash & brush" }
+    ];
+
+    // Simple, natural sentences for 6-8 year olds covering all 4 rooms and key words
+    const SENTENCE_POOL = [
+      {
+        sentence: "The soft pillow is on my bed.",
+        room: "Bedroom",
+        hint: "Starts with: The soft pillow..."
+      },
+      {
+        sentence: "We keep cold milk in the fridge.",
+        room: "Kitchen",
+        hint: "Starts with: We keep cold milk..."
+      },
+      {
+        sentence: "I brush my teeth at the bathroom sink.",
+        room: "Bathroom",
+        hint: "Starts with: I brush my teeth..."
+      },
+      {
+        sentence: "Mom puts books on the bookcase.",
+        room: "Living Room",
+        hint: "Starts with: Mom puts books..."
+      },
+      {
+        sentence: "The warm blanket keeps me cozy.",
+        room: "Bedroom",
+        hint: "Starts with: The warm blanket..."
+      },
+      {
+        sentence: "We watch cartoons on the television.",
+        room: "Living Room",
+        hint: "Starts with: We watch cartoons..."
+      },
+      {
+        sentence: "Dad washes dishes in the dishwasher.",
+        room: "Kitchen",
+        hint: "Starts with: Dad washes dishes..."
+      },
+      {
+        sentence: "There is a soft rug on the floor.",
+        room: "Living Room",
+        hint: "Starts with: There is a soft rug..."
+      },
+      {
+        sentence: "I look in the mirror and smile.",
+        room: "Bathroom",
+        hint: "Starts with: I look in the mirror..."
+      },
+      {
+        sentence: "We bake sweet cookies in the oven.",
+        room: "Kitchen",
+        hint: "Starts with: We bake sweet cookies..."
+      },
+      {
+        sentence: "My warm coat hangs inside the wardrobe.",
+        room: "Bedroom",
+        hint: "Starts with: My warm coat hangs..."
+      },
+      {
+        sentence: "The bathtub is full of warm bubbles.",
+        room: "Bathroom",
+        hint: "Starts with: The bathtub is full..."
+      }
+    ];
+
+    // --- 2. STATE MANAGEMENT ---
+    let currentMode = 'listen'; // 'listen' | 'sort' | 'sentence'
+    let roundIndex = 0;
+    const totalRounds = 8;
+    let stars = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let soundEnabled = true;
+    let isRoundLocked = false;
+    let showListenHint = false;
+    let showSentenceHint = false;
+
+    // Active randomized session queues
+    let listenSessionItems = [];
+    let sortSessionItems = [];
+    let sentenceSessionItems = [];
+
+    // Sentence Builder state
+    let targetWords = [];
+    let bankWords = [];
+    let selectedWords = [];
+
+    // Helper: Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSessionQueues() {
+      listenSessionItems = shuffleArray(VOCABULARY_BANK).slice(0, totalRounds);
+      sortSessionItems = shuffleArray(VOCABULARY_BANK).slice(0, totalRounds);
+      sentenceSessionItems = shuffleArray(SENTENCE_POOL).slice(0, totalRounds);
+    }
+
+    // --- 3. WEB AUDIO API (Warm Wooden Marimba / Chime Synthesizer) ---
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.25, delay = 0, volume = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        // Soft warm marimba-like envelope
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playSoftClick() {
+      playTone(440, 'triangle', 0.08, 0, 0.09);
+    }
+
+    function playSuccessChime() {
+      // Warm cheerful major arpeggio (C5 - E5 - G5 - C6)
+      playTone(523.25, 'sine', 0.30, 0, 0.14);
+      playTone(659.25, 'sine', 0.30, 0.08, 0.14);
+      playTone(783.99, 'sine', 0.32, 0.16, 0.14);
+      playTone(1046.50, 'sine', 0.45, 0.24, 0.13);
+    }
+
+    function playGentleError() {
+      // Soft low woodblock double-tap
+      playTone(230, 'triangle', 0.16, 0, 0.11);
+      playTone(196, 'triangle', 0.20, 0.10, 0.10);
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound On' : 'Muted';
+      if (soundEnabled) playSoftClick();
+    }
+
+    // --- 4. WEB SPEECH API (Clear Child-Friendly English TTS) ---
+    function speakText(text, rate = 0.90) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = rate;
+        utterance.pitch = 1.05; // Slightly warm & friendly pitch for kids
+
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find(v =>
+          v.lang.startsWith('en') && (
+            v.name.includes('Samantha') ||
+            v.name.includes('Google US English') ||
+            v.name.includes('Natural') ||
+            v.name.includes('Daniel')
+          )
+        ) || voices.find(v => v.lang.startsWith('en'));
+
+        if (preferred) utterance.voice = preferred;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        // Fallback silently if speech synthesis is blocked
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // --- 5. NAVIGATION & PROGRESS UPDATES ---
+    function updateHeaderStatus() {
+      const displayRound = Math.min(roundIndex + 1, totalRounds);
+      document.getElementById('round-label').textContent = `Question ${displayRound} of ${totalRounds}`;
+      const pct = (roundIndex / totalRounds) * 100;
+      document.getElementById('progress-bar').style.width = `${Math.max(pct, 6)}%`;
+      document.getElementById('stars-count').textContent = stars;
+      document.getElementById('streak-count').textContent = streak;
+    }
+
+    function switchMode(mode) {
+      playSoftClick();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      currentMode = mode;
+      roundIndex = 0;
+      isRoundLocked = false;
+      buildSessionQueues();
+
+      // Update Tab Styling
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.remove('bg-earth-700', 'text-cream-50', 'shadow-sm');
+        btn.classList.add('text-earth-600', 'hover:text-earth-800', 'hover:bg-cream-100/60');
+      });
+      const activeTab = document.getElementById(`tab-${mode}`);
+      if (activeTab) {
+        activeTab.classList.add('bg-earth-700', 'text-cream-50', 'shadow-sm');
+        activeTab.classList.remove('text-earth-600', 'hover:text-earth-800', 'hover:bg-cream-100/60');
+      }
+
+      document.querySelectorAll('.game-view').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${mode}`).classList.remove('hidden');
+      loadCurrentRound();
+    }
+
+    function switchToNextMode() {
+      const order = ['listen', 'sort', 'sentence'];
+      const next = order[(order.indexOf(currentMode) + 1) % order.length];
+      switchMode(next);
+    }
+
+    function restartCurrentMode() {
+      switchMode(currentMode);
+    }
+
+    function showCompletionScreen() {
+      document.getElementById('progress-bar').style.width = '100%';
+      document.querySelectorAll('.game-view').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('view-complete').classList.remove('hidden');
+      document.getElementById('complete-stars').textContent = `${stars} ⭐`;
+      document.getElementById('complete-streak').textContent = `${bestStreak} 🔥`;
+      playSuccessChime();
+      speakText("Awesome work! You finished all eight questions!", 0.92);
+    }
+
+    function advanceRound() {
+      playSoftClick();
+      roundIndex++;
+      if (roundIndex >= totalRounds) {
+        showCompletionScreen();
+      } else {
+        isRoundLocked = false;
+        loadCurrentRound();
+      }
+    }
+
+    function loadCurrentRound() {
+      updateHeaderStatus();
+      if (currentMode === 'listen') renderListenRound();
+      else if (currentMode === 'sort') renderSortRound();
+      else if (currentMode === 'sentence') renderSentenceRound();
+    }
+
+    // --- 6. GAME 1 LOGIC: LISTEN & MATCH ---
+    function renderListenRound() {
+      const target = listenSessionItems[roundIndex];
+      document.getElementById('listen-clue-text').textContent = target.clue;
+      document.getElementById('listen-hint-box').classList.toggle('hidden', !showListenHint);
+      document.getElementById('hint-btn-label').textContent = showListenHint ? '🙈 Hide Clue' : '👀 Show Clue';
+
+      // Pick 3 distractors that do NOT share the same word label (prevents two "Sink" cards appearing together)
+      const distractors = shuffleArray(
+        VOCABULARY_BANK.filter(item => item.id !== target.id && item.word !== target.word)
+      ).slice(0, 3);
+
+      const options = shuffleArray([target, ...distractors]);
+      const grid = document.getElementById('listen-options-grid');
+      grid.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'tactile-btn group bg-cream-50 hover:bg-butter-100/70 border-2 border-cream-300 hover:border-butter-400 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2 shadow-warm transition-all';
+        btn.innerHTML = `
+          <span class="text-4xl sm:text-5xl group-hover:scale-105 transition-transform select-none">${opt.icon}</span>
+          <span class="font-extrabold text-sm sm:text-base text-earth-800 text-center leading-snug">${opt.word}</span>
+        `;
+        btn.onclick = () => handleListenChoice(btn, opt.id === target.id, target);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('listen-feedback').innerHTML = `
+        <p class="text-xs sm:text-sm text-earth-500 font-medium">Tap <strong>🔊 Listen Again</strong> to hear the clue!</p>
+      `;
+
+      // Auto-speak the clue after a brief moment
+      setTimeout(() => playListenPrompt(false), 350);
+    }
+
+    function playListenPrompt(slow = false) {
+      const target = listenSessionItems[roundIndex];
+      if (!target) return;
+      speakText(target.clue, slow ? 0.72 : 0.90);
+    }
+
+    function toggleListenHint() {
+      playSoftClick();
+      showListenHint = !showListenHint;
+      document.getElementById('listen-hint-box').classList.toggle('hidden', !showListenHint);
+      document.getElementById('hint-btn-label').textContent = showListenHint ? '🙈 Hide Clue' : '👀 Show Clue';
+    }
+
+    function handleListenChoice(btnEl, isCorrect, target) {
+      if (isRoundLocked) return;
+
+      if (isCorrect) {
+        isRoundLocked = true;
+        stars++;
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+        updateHeaderStatus();
+        playSuccessChime();
+        speakText(`Great job! ${target.spokenWord}!`, 0.92);
+
+        btnEl.classList.remove('bg-cream-50', 'border-cream-300');
+        btnEl.classList.add('bg-butter-200', 'border-butter-500', 'ring-2', 'ring-butter-400/50');
+
+        document.getElementById('listen-feedback').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-butter-100 border border-butter-400 text-earth-800 font-bold text-sm animate-pop">
+            <span>⭐ Great job! That is the <strong>${target.word}</strong>!</span>
+          </div>
+          <button onclick="advanceRound()" class="tactile-btn bg-earth-700 hover:bg-earth-800 text-cream-50 font-extrabold px-5 py-2.5 rounded-xl shadow-tactile-earth text-sm animate-pop">
+            Next Question →
+          </button>
+        `;
+      } else {
+        streak = 0;
+        updateHeaderStatus();
+        playGentleError();
+        btnEl.classList.add('animate-shake', 'border-earth-500', 'bg-cream-200/80', 'opacity-65');
+        btnEl.disabled = true;
+
+        document.getElementById('listen-feedback').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-cream-200 border border-cream-300 text-earth-700 font-semibold text-xs sm:text-sm">
+            <span>Not quite! Listen to the clue again and try another one.</span>
+          </div>
+        `;
+      }
+    }
+
+    // --- 7. GAME 2 LOGIC: ROOM SORT (4 Rooms: Living Room, Bedroom, Kitchen, Bathroom) ---
+    function renderSortRound() {
+      const item = sortSessionItems[roundIndex];
+      const card = document.getElementById('sort-active-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      document.getElementById('sort-item-icon').textContent = item.icon;
+      document.getElementById('sort-item-word').textContent = item.word;
+
+      // Show contextual sub-label for items like "Sink" so kids know whether it's for dishes or hands
+      const subEl = document.getElementById('sort-item-sub');
+      if (item.sortHint) {
+        subEl.textContent = `(${item.sortHint})`;
+        subEl.classList.remove('hidden');
+      } else {
+        subEl.classList.add('hidden');
+      }
+
+      const basketsGrid = document.getElementById('sort-baskets-grid');
+      basketsGrid.innerHTML = '';
+
+      ROOMS_META.forEach(roomObj => {
+        const btn = document.createElement('button');
+        btn.className = 'tactile-btn bg-cream-50 hover:bg-butter-100 border-2 border-cream-300 hover:border-butter-400 rounded-2xl p-4 sm:p-5 text-center shadow-tactile flex flex-col items-center justify-center gap-1';
+        btn.innerHTML = `
+          <span class="text-2xl sm:text-3xl select-none">${roomObj.icon}</span>
+          <span class="font-serif font-bold text-sm sm:text-base text-earth-800">${roomObj.name}</span>
+          <span class="text-[11px] font-semibold text-earth-500">${roomObj.desc}</span>
+        `;
+        btn.onclick = () => handleSortChoice(btn, roomObj.name === item.room, roomObj.name, item);
+        basketsGrid.appendChild(btn);
+      });
+
+      document.getElementById('sort-feedback').innerHTML = `
+        <p class="text-xs sm:text-sm text-earth-500 font-medium">Choose a room to sort this item!</p>
+      `;
+
+      setTimeout(() => speakCurrentSortWord(), 300);
+    }
+
+    function speakCurrentSortWord() {
+      const item = sortSessionItems[roundIndex];
+      if (item) speakText(item.spokenWord, 0.90);
+    }
+
+    function handleSortChoice(btnEl, isCorrect, chosenRoom, item) {
+      if (isRoundLocked) return;
+
+      if (isCorrect) {
+        isRoundLocked = true;
+        stars++;
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+        updateHeaderStatus();
+        playSuccessChime();
+        speakText(`Awesome! A ${item.spokenWord} belongs in the ${chosenRoom}!`, 0.92);
+
+        btnEl.classList.remove('bg-cream-50', 'border-cream-300');
+        btnEl.classList.add('bg-butter-200', 'border-butter-500');
+
+        document.getElementById('sort-feedback').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-butter-100 border border-butter-400 text-earth-800 font-bold text-xs sm:text-sm animate-pop">
+            <span>⭐ Awesome! <strong>${item.word}</strong> belongs in the <strong>${chosenRoom}</strong>.</span>
+          </div>
+          <button onclick="advanceRound()" class="tactile-btn bg-earth-700 hover:bg-earth-800 text-cream-50 font-extrabold px-5 py-2.5 rounded-xl shadow-tactile-earth text-sm animate-pop">
+            Next Question →
+          </button>
+        `;
+      } else {
+        streak = 0;
+        updateHeaderStatus();
+        playGentleError();
+        btnEl.classList.add('animate-shake', 'opacity-55', 'bg-cream-200');
+        btnEl.disabled = true;
+
+        document.getElementById('sort-feedback').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-cream-200 border border-cream-300 text-earth-700 font-semibold text-xs sm:text-sm">
+            <span>Not in the <strong>${chosenRoom}</strong> — try another room!</span>
+          </div>
+        `;
+      }
+    }
+
+    // --- 8. GAME 3 LOGIC: SENTENCE BUILDER ---
+    function renderSentenceRound() {
+      const data = sentenceSessionItems[roundIndex];
+      document.getElementById('sentence-context-hint').textContent = `🏠 Room: ${data.room}`;
+      document.getElementById('sentence-hint-text').textContent = data.hint;
+      document.getElementById('sentence-hint-box').classList.toggle('hidden', !showSentenceHint);
+
+      targetWords = data.sentence.split(' ');
+      selectedWords = [];
+
+      bankWords = shuffleArray(
+        targetWords.map((word, idx) => ({ id: `${idx}-${word}`, word, used: false }))
+      );
+
+      renderSentenceTiles();
+      document.getElementById('sentence-feedback').innerHTML = `
+        <p class="text-xs sm:text-sm text-earth-500 font-medium">Tap a word in your sentence to put it back.</p>
+      `;
+
+      setTimeout(() => speakTargetSentence(false), 350);
+    }
+
+    function toggleSentenceHint() {
+      playSoftClick();
+      showSentenceHint = !showSentenceHint;
+      document.getElementById('sentence-hint-box').classList.toggle('hidden', !showSentenceHint);
+    }
+
+    function renderSentenceTiles() {
+      const answerBox = document.getElementById('sentence-answer-box');
+      const bankBox = document.getElementById('sentence-word-bank');
+
+      answerBox.innerHTML = '';
+      if (selectedWords.length === 0) {
+        answerBox.innerHTML = `<span class="text-sm text-earth-400 font-semibold select-none">Tap the word tiles below to build your sentence...</span>`;
+      } else {
+        selectedWords.forEach(item => {
+          const tile = document.createElement('button');
+          tile.className = 'tactile-btn bg-butter-200 hover:bg-butter-300 text-earth-800 font-extrabold px-4 py-2.5 rounded-xl border border-butter-500/40 shadow-sm text-base sm:text-lg animate-pop';
+          tile.textContent = item.word;
+          tile.onclick = () => removeWordFromSentence(item.id);
+          answerBox.appendChild(tile);
+        });
+      }
+
+      bankBox.innerHTML = '';
+      bankWords.forEach(item => {
+        const tile = document.createElement('button');
+        if (item.used) {
+          tile.className = 'px-4 py-2.5 rounded-xl border border-dashed border-cream-300 bg-cream-100/50 text-transparent select-none text-base sm:text-lg cursor-default';
+          tile.textContent = item.word;
+          tile.disabled = true;
+        } else {
+          tile.className = 'tactile-btn bg-cream-50 hover:bg-butter-100 text-earth-800 font-extrabold px-4 py-2.5 rounded-xl border border-cream-300 shadow-tactile text-base sm:text-lg';
+          tile.textContent = item.word;
+          tile.onclick = () => addWordToSentence(item.id);
+        }
+        bankBox.appendChild(tile);
+      });
+    }
+
+    function addWordToSentence(id) {
+      if (isRoundLocked) return;
+      const item = bankWords.find(w => w.id === id);
+      if (!item || item.used) return;
+      playSoftClick();
+      item.used = true;
+      selectedWords.push(item);
+      renderSentenceTiles();
+    }
+
+    function removeWordFromSentence(id) {
+      if (isRoundLocked) return;
+      const item = bankWords.find(w => w.id === id);
+      if (!item) return;
+      playSoftClick();
+      item.used = false;
+      selectedWords = selectedWords.filter(w => w.id !== id);
+      renderSentenceTiles();
+    }
+
+    function clearSentenceSlots() {
+      if (isRoundLocked) return;
+      playSoftClick();
+      bankWords.forEach(w => (w.used = false));
+      selectedWords = [];
+      renderSentenceTiles();
+    }
+
+    function speakTargetSentence(slow = false) {
+      const data = sentenceSessionItems[roundIndex];
+      if (data) speakText(data.sentence, slow ? 0.72 : 0.90);
+    }
+
+    function checkSentenceAnswer() {
+      if (isRoundLocked) return;
+
+      if (selectedWords.length < targetWords.length) {
+        playGentleError();
+        document.getElementById('sentence-feedback').innerHTML = `
+          <span class="text-xs sm:text-sm font-bold text-earth-700 bg-cream-200 px-4 py-2 rounded-2xl border border-cream-300">
+            Use all ${targetWords.length} word tiles before checking!
+          </span>
+        `;
+        return;
+      }
+
+      const built = selectedWords.map(w => w.word).join(' ').toLowerCase();
+      const target = targetWords.join(' ').toLowerCase();
+
+      if (built === target) {
+        isRoundLocked = true;
+        stars++;
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+        updateHeaderStatus();
+        playSuccessChime();
+        speakText(`Wonderful! ${sentenceSessionItems[roundIndex].sentence}`, 0.92);
+
+        const answerBox = document.getElementById('sentence-answer-box');
+        answerBox.classList.remove('border-dashed', 'border-earth-400/60');
+        answerBox.classList.add('border-solid', 'border-butter-500', 'bg-butter-100/50');
+
+        document.getElementById('sentence-feedback').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-butter-100 border border-butter-400 text-earth-800 font-bold text-sm animate-pop">
+            <span>⭐ Wonderful sentence!</span>
+          </div>
+          <button onclick="resetAnswerBoxAndAdvance()" class="tactile-btn bg-earth-700 hover:bg-earth-800 text-cream-50 font-extrabold px-5 py-2.5 rounded-xl shadow-tactile-earth text-sm animate-pop">
+            Next Question →
+          </button>
+        `;
+      } else {
+        streak = 0;
+        updateHeaderStatus();
+        playGentleError();
+        const answerBox = document.getElementById('sentence-answer-box');
+        answerBox.classList.add('animate-shake');
+        setTimeout(() => answerBox.classList.remove('animate-shake'), 450);
+
+        document.getElementById('sentence-feedback').innerHTML = `
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-cream-200 border border-cream-300 text-earth-700 font-semibold text-xs sm:text-sm">
+            <span>Almost! Tap <strong>🔊 Hear Sentence</strong> or rearrange the words.</span>
+          </div>
+        `;
+      }
+    }
+
+    function resetAnswerBoxAndAdvance() {
+      const answerBox = document.getElementById('sentence-answer-box');
+      answerBox.classList.add('border-dashed', 'border-earth-400/60');
+      answerBox.classList.remove('border-solid', 'border-butter-500', 'bg-butter-100/50');
+      advanceRound();
+    }
+
+    // --- 9. INITIALIZE ON LOAD ---
+    window.onload = function () {
+      buildSessionQueues();
+      loadCurrentRound();
+    };
+  </script>
+</body>
+</html>
